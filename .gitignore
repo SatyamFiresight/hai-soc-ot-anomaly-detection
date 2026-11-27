@@ -1,0 +1,13 @@
+# data and models are not published
+data/
+archive/
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+*.zip
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/

@@ -1,0 +1,19 @@
+model,threshold,test,point_f1,event_recall,false_alarms_per_hour,roc_auc,avg_precision
+Threshold baseline,train q=0.99,1,0.496,0.571,0.4,,
+Threshold baseline,train q=0.99,2,0.402,0.316,0.391,,
+Threshold baseline,train q=0.999,1,0.221,0.357,0.067,,
+Threshold baseline,train q=0.999,2,0.364,0.237,0.141,,
+Threshold baseline,threshold-free,1,,,,0.742,0.451
+Threshold baseline,threshold-free,2,,,,0.643,0.307
+Isolation Forest,train q=0.99,1,0.041 +/- 0.007,0.186 +/- 0.064,0.187 +/- 0.073,,
+Isolation Forest,train q=0.99,2,0.324 +/- 0.016,0.321 +/- 0.012,1.609 +/- 0.184,,
+Isolation Forest,train q=0.999,1,0.001 +/- 0.003,0.014 +/- 0.032,0.040 +/- 0.037,,
+Isolation Forest,train q=0.999,2,0.293 +/- 0.015,0.189 +/- 0.029,0.175 +/- 0.060,,
+Isolation Forest,threshold-free,1,,,,0.777 +/- 0.004,0.261 +/- 0.014
+Isolation Forest,threshold-free,2,,,,0.650 +/- 0.008,0.238 +/- 0.010
+LSTM autoencoder,train q=0.99,1,0.397 +/- 0.024,0.929 +/- 0.000,9.378 +/- 2.062,,
+LSTM autoencoder,train q=0.99,2,0.228 +/- 0.041,0.561 +/- 0.040,8.234 +/- 1.868,,
+LSTM autoencoder,train q=0.999,1,0.403 +/- 0.019,0.548 +/- 0.041,0.133 +/- 0.000,,
+LSTM autoencoder,train q=0.999,2,0.383 +/- 0.049,0.386 +/- 0.030,0.630 +/- 0.753,,
+LSTM autoencoder,threshold-free,1,,,,0.892 +/- 0.016,0.556 +/- 0.027
+LSTM autoencoder,threshold-free,2,,,,0.680 +/- 0.004,0.339 +/- 0.004

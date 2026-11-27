@@ -1,0 +1,71 @@
+alert_id,test,start_time,start_row,duration_s,peak_ratio,severity,top_sensors,process_area,verdict,attack_id,attack_targets,mitre,delay_s,process_hit,loop_hit
+ALR-001,1,12/08/2022 16:04,294,58,1.97,Medium,P1_PCV02D | P1_PIT01 | P1_PP04SP,P1 Boiler,False positive,,,,,,
+ALR-002,1,12/08/2022 16:25,1546,27,1.29,Low,x1001_05_SETPOINT_OUT | P1_PCV01D | P1_FT01Z,P1 Boiler (DCS point),True positive,A101,P1-PC-SP1,T0836 Modify Parameter; T0832 Manipulation of View,43,TRUE,TRUE
+ALR-003,1,12/08/2022 16:27,1635,29,1.12,Low,P1_PP04SP | P1_PCV01D | P1_PP04D,P1 Boiler,True positive,A101,P1-PC-SP1,T0836 Modify Parameter; T0832 Manipulation of View,132,TRUE,TRUE
+ALR-004,1,12/08/2022 16:27,1675,109,6.44,High,P1_PCV02D | P1_PCV02Z | P1_PIT01,P1 Boiler,True positive,A101,P1-PC-SP1,T0836 Modify Parameter; T0832 Manipulation of View,172,TRUE,TRUE
+ALR-005,1,12/08/2022 17:35,5755,131,3.83,High,P1_PCV01D | P1_PCV01Z | P1_PIT01,P1 Boiler,True positive,A102,P1-PC-SP1PV1,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,55,TRUE,TRUE
+ALR-006,1,12/08/2022 18:12,7946,18,1.06,Low,P4_HT_PS | P1_PP04SP | P4_ST_PS,P4 HIL simulation,False positive,,,,,,
+ALR-007,1,12/08/2022 18:14,8093,29,1.05,Low,P4_HT_PS | P1_PP04SP | P4_ST_PS,P4 HIL simulation,False positive,,,,,,
+ALR-008,1,12/08/2022 18:15,8142,22,1.1,Low,P4_HT_PS | P1_PP04SP | P4_ST_PS,P4 HIL simulation,False positive,,,,,,
+ALR-009,1,12/08/2022 18:16,8200,29,1.08,Low,P4_HT_PS | P1_PP04SP | P4_ST_PS,P4 HIL simulation,False positive,,,,,,
+ALR-010,1,12/08/2022 18:17,8265,23,1.04,Low,P4_HT_PS | P1_PP04SP | P4_ST_PS,P4 HIL simulation,False positive,,,,,,
+ALR-011,1,12/08/2022 18:19,8339,32,1.13,Low,P4_HT_PS | P1_PP04SP | P4_ST_PS,P4 HIL simulation,False positive,,,,,,
+ALR-012,1,12/08/2022 18:19,8387,29,1.03,Low,P4_HT_PS | P1_PP04SP | P4_ST_PS,P4 HIL simulation,False positive,,,,,,
+ALR-013,1,12/08/2022 18:32,9159,156,5.89,High,P1_PCV02D | P1_PCV01D | P1_PCV02Z,P1 Boiler,True positive,A103,P1-PC-CO1,T0831 Manipulation of Control,23,TRUE,TRUE
+ALR-014,1,12/08/2022 19:21,12098,95,6.88,High,P1_PCV02D | P1_PCV02Z | P1_PCV01D,P1 Boiler,True positive,A104,P1-PC-CO1PV1,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,35,TRUE,TRUE
+ALR-015,1,12/08/2022 19:23,12234,9,1.09,Low,P1_PCV01D | P1_PCV01Z | P1_FT01Z,P1 Boiler,False positive,,,,,,
+ALR-016,1,12/08/2022 21:37,20236,116,2.15,Medium,P1_PCV01D | P1_PCV01Z | P1_PIT01,P1 Boiler,True positive,A106,P1-PC-SP1PV1PV2,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,76,TRUE,TRUE
+ALR-017,1,12/08/2022 22:48,24523,75,1.81,Medium,x1001_15_ASSIGN_OUT | P1_FT01Z | P1_FT01,P1 Boiler (DCS point),True positive,A107,P1-PC-SP1-LT,T0836 Modify Parameter; T0832 Manipulation of View,103,TRUE,TRUE
+ALR-018,1,12/08/2022 22:50,24635,193,2.37,Medium,P1_FT01Z | P1_FT01 | x1001_15_ASSIGN_OUT,P1 Boiler,True positive,A107,P1-PC-SP1-LT,T0836 Modify Parameter; T0832 Manipulation of View,215,TRUE,TRUE
+ALR-019,1,12/08/2022 22:54,24853,214,3.92,High,P1_PCV01D | P1_PCV01Z | P1_FT01Z,P1 Boiler,True positive,A107,P1-PC-SP1-LT,T0836 Modify Parameter; T0832 Manipulation of View,433,TRUE,TRUE
+ALR-020,1,13/08/2022 00:25,30358,39,1.51,Medium,P1_FCV03D | P1_FCV03Z | P1_PIT01,P1 Boiler,True positive,A109,P1-FC-SP1PV1,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,55,TRUE,TRUE
+ALR-021,1,13/08/2022 04:44,45858,120,8.44,High,P1_FT01Z | P1_FT01 | P1_PIT01,P1 Boiler,True positive,A113,P1-FC-SP1PV1PV2,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,77,TRUE,FALSE
+ALR-022,1,13/08/2022 05:41,49310,18,1.03,Low,x1002_08_SETPOINT_OUT | P1_LCV01D | P1_FT01,P1 Boiler (DCS point),True positive,A114,P1-FC-SP1-LT,T0836 Modify Parameter; T0832 Manipulation of View,103,TRUE,FALSE
+ALR-023,1,13/08/2022 05:44,49494,30,1.06,Low,x1002_08_SETPOINT_OUT | P1_LCV01Z | P1_LCV01D,P1 Boiler (DCS point),True positive,A114,P1-FC-SP1-LT,T0836 Modify Parameter; T0832 Manipulation of View,287,TRUE,FALSE
+ALR-024,1,13/08/2022 05:46,49560,20,1.03,Low,x1002_08_SETPOINT_OUT | P1_PP04D | P1_LIT01,P1 Boiler (DCS point),True positive,A114,P1-FC-SP1-LT,T0836 Modify Parameter; T0832 Manipulation of View,353,TRUE,FALSE
+ALR-025,1,13/08/2022 05:47,49642,27,1.04,Low,x1002_08_SETPOINT_OUT | P1_FT01 | P1_FT01Z,P1 Boiler (DCS point),True positive,A114,P1-FC-SP1-LT,T0836 Modify Parameter; T0832 Manipulation of View,435,TRUE,FALSE
+ALR-026,2,17/08/2022 01:00,3635,83,5.36,High,P1_PCV02D | P1_PCV02Z | P4_ST_PS,P1 Boiler,False positive,,,,,,
+ALR-027,2,17/08/2022 01:13,4430,9,1.01,Low,P4_ST_PS | P1_PCV02Z | P1_PP04D,P4 HIL simulation,False positive,,,,,,
+ALR-028,2,17/08/2022 01:21,4897,7,1.05,Low,P1_PCV02Z | P4_ST_PS | P4_HT_PO,P1 Boiler,False positive,,,,,,
+ALR-029,2,17/08/2022 01:28,5279,79,4.5,High,P1_PCV02D | P1_PCV02Z | P1_PIT01,P1 Boiler,True positive,A201,P1-LC-SP1,T0836 Modify Parameter; T0832 Manipulation of View,54,TRUE,FALSE
+ALR-030,2,17/08/2022 03:38,13085,267,14.83,High,P1_PCV02D | P1_PCV01D | P1_PIT01,P1 Boiler,True positive,A202,P1-LC-SP1PV1,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,64,TRUE,FALSE
+ALR-031,2,17/08/2022 04:21,15703,24,2.03,Medium,P1_LCV01Z | P1_LCV01D | P1_FT01,P1 Boiler,True positive,A203,P1-LC-CO1,T0831 Manipulation of Control,41,TRUE,TRUE
+ALR-032,2,17/08/2022 05:36,20182,19,1.65,Medium,P2_MASW_Lamp | P2_MASW | P2_AutoGO,P2 Turbine,False positive,,,,,,
+ALR-033,2,17/08/2022 05:46,20806,25,1.73,Medium,P1_LCV01Z | P1_LCV01D | P1_FT01Z,P1 Boiler,True positive,A204,P1-LC-CO1PV1,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,45,TRUE,TRUE
+ALR-034,2,17/08/2022 06:21,22870,115,6.06,High,P1_LCV01D | P1_FT01 | P1_FT01Z,P1 Boiler,True positive,A205,P1-LC-CO1-ST,T0831 Manipulation of Control,6,TRUE,TRUE
+ALR-035,2,17/08/2022 07:30,27002,22,1.87,Medium,P2_MASW_Lamp | P2_MASW | P2_AutoGO,P2 Turbine,False positive,,,,,,
+ALR-036,2,17/08/2022 07:45,27946,23,1.14,Low,P4_HT_FD | P3_LCV01D | P4_ST_LD,P4 HIL simulation,False positive,,,,,,
+ALR-037,2,17/08/2022 08:36,31010,145,8.99,High,P1_PCV01D | P1_PCV01Z | P1_PIT01,P1 Boiler,True positive,A206,P1-PC-SP1PV1PV2,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,50,TRUE,TRUE
+ALR-038,2,17/08/2022 10:36,38204,18,1.47,Low,P1_LCV01Z | P1_LCV01D | P1_PIT01,P1 Boiler,True positive,A208,P1-LC-CO1PV1PV2,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,43,TRUE,TRUE
+ALR-039,2,17/08/2022 11:31,41509,5,1.02,Low,P2_AutoSD | P2_SCO | P1_PP04SP,P2 Turbine,False positive,,,,,,
+ALR-040,2,17/08/2022 12:54,46461,25,1.84,Medium,P1_FT01 | P1_FT01Z | P1_LCV01Z,P1 Boiler,False positive,,,,,,
+ALR-041,2,17/08/2022 15:54,57278,34,1.67,Medium,P1_PIT01 | P1_FT01Z | P1_FT01,P1 Boiler,False positive,,,,,,
+ALR-042,2,17/08/2022 17:26,62797,19,1.6,Medium,P2_MASW | P2_AutoGO | P2_MASW_Lamp,P2 Turbine,False positive,,,,,,
+ALR-043,2,17/08/2022 19:23,69835,19,1.87,Medium,P2_MASW | P2_MASW_Lamp | P2_AutoGO,P2 Turbine,False positive,,,,,,
+ALR-044,2,18/08/2022 06:56,111405,56,5.25,High,P1_PCV02D | P1_PCV02Z | P1_PIT01,P1 Boiler,False positive,,,,,,
+ALR-045,2,18/08/2022 09:36,120996,21,2,Medium,P2_MASW_Lamp | P2_MASW | P2_AutoGO,P2 Turbine,False positive,,,,,,
+ALR-046,2,18/08/2022 10:05,122724,19,1.24,Low,P1_LCV01Z | P1_LCV01D | P1_FT01,P1 Boiler,False positive,,,,,,
+ALR-047,2,18/08/2022 11:31,127875,21,1.74,Medium,P2_MASW_Lamp | P2_MASW | P2_AutoGO,P2 Turbine,False positive,,,,,,
+ALR-048,2,18/08/2022 18:45,153943,91,5.25,High,P2_SCO | P2_SIT01 | P2_AutoSD,P2 Turbine,True positive,A224,P1-LC-SP1 + P2-SC-SP1,T0836 Modify Parameter; T0832 Manipulation of View,38,TRUE,TRUE
+ALR-049,2,18/08/2022 19:21,156088,113,22.58,High,P2_SCO | P2_AutoSD | P2_ManualSD,P2 Turbine,True positive,A225,P1-LC-CO1 + P2-TC-SP1,T0836 Modify Parameter; T0832 Manipulation of View; T0831 Manipulation of Control,28,TRUE,FALSE
+ALR-050,2,18/08/2022 19:24,156239,1266,1.97,Medium,P2_ManualSD | P4_HT_PS | P4_ST_PS,P2 Turbine,False positive,,,,,,
+ALR-051,2,18/08/2022 20:32,160356,32,1.98,Medium,P1_PCV02D | P1_PCV01D | P1_PCV01Z,P1 Boiler,True positive,A226,P1-PC-CO1 + P1-FC-CO1,T0831 Manipulation of Control,28,TRUE,TRUE
+ALR-052,2,18/08/2022 20:33,160399,28,2.1,Medium,P1_PCV01D | P1_FT01Z | P1_FT01,P1 Boiler,True positive,A226,P1-PC-CO1 + P1-FC-CO1,T0831 Manipulation of Control,71,TRUE,TRUE
+ALR-053,2,18/08/2022 20:34,160449,18,1.24,Low,P1_PCV01D | P1_PCV01Z | P1_FT01Z,P1 Boiler,False positive,,,,,,
+ALR-054,2,18/08/2022 21:42,164550,67,4.19,High,P1_PCV02D | P4_ST_PS | P1_PCV02Z,P1 Boiler,True positive,A227,P1-FC-SP1PV1 + P1-LC-SP1,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,89,TRUE,FALSE
+ALR-055,2,18/08/2022 23:15,170140,110,2.22,Medium,P1_PCV01D | P1_PCV01Z | P2_MASW,P1 Boiler,True positive,A228,P1-PC-CO1PV1 + P2-SC-CO1PV1,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,40,TRUE,TRUE
+ALR-056,2,19/08/2022 01:30,178221,18,1.97,Medium,P2_MASW_Lamp | P2_MASW | P2_AutoGO,P2 Turbine,False positive,,,,,,
+ALR-057,2,19/08/2022 02:44,182691,144,9.2,High,P1_PCV02D | P1_PCV02Z | P1_LCV01D,P1 Boiler,True positive,A230,P1-TC-CO1 + P1-PC-SP1PV1,T0836 Modify Parameter; T0832 Manipulation of View; T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,111,TRUE,FALSE
+ALR-058,2,19/08/2022 02:48,182900,24,1.06,Low,P1_PIT01 | P1_FT01Z | P1_FT01,P1 Boiler,False positive,,,,,,
+ALR-059,2,19/08/2022 05:14,191684,77,2.79,Medium,P2_SCO | P2_AutoSD | P1_LIT01,P2 Turbine,True positive,A232,P1-TC-SP1 + P2-SC-SP1PV1,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,43,TRUE,TRUE
+ALR-060,2,19/08/2022 06:46,197194,299,22.29,High,P2_SCO | P2_AutoSD | P2_MASW,P2 Turbine,True positive,A233,P1-LC-CO1PV1-LT + P2-TC-SP2-LT,T0836 Modify Parameter; T0832 Manipulation of View; T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,34,TRUE,FALSE
+ALR-061,2,19/08/2022 06:51,197512,1952,27.26,High,P1_LIT01 | P2_ManualSD | P1_PCV01D,P1 Boiler,True positive,A233,P1-LC-CO1PV1-LT + P2-TC-SP2-LT,T0836 Modify Parameter; T0832 Manipulation of View; T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,352,TRUE,TRUE
+ALR-062,2,19/08/2022 08:10,202248,27,1.07,Low,P2_ManualSD | x1001_05_SETPOINT_OUT | P4_ST_PS,P2 Turbine,False positive,,,,,,
+ALR-063,2,19/08/2022 09:45,207901,11,1.05,Low,P2_ManualSD | x1001_05_SETPOINT_OUT | P4_ST_PS,P2 Turbine,False positive,,,,,,
+ALR-064,2,19/08/2022 09:54,208467,19,1.43,Low,P2_ManualSD | x1001_05_SETPOINT_OUT | P4_ST_PS,P2 Turbine,False positive,,,,,,
+ALR-065,2,19/08/2022 10:17,209866,8,1.02,Low,P2_ManualSD | x1001_05_SETPOINT_OUT | P4_ST_PS,P2 Turbine,False positive,,,,,,
+ALR-066,2,19/08/2022 10:44,211460,8,1.01,Low,P2_ManualSD | x1001_05_SETPOINT_OUT | P4_ST_PS,P2 Turbine,False positive,,,,,,
+ALR-067,2,19/08/2022 10:57,212252,8,1.03,Low,P2_ManualSD | P4_ST_PS | x1001_05_SETPOINT_OUT,P2 Turbine,False positive,,,,,,
+ALR-068,2,19/08/2022 11:02,212561,19,1.02,Low,P2_ManualSD | x1001_05_SETPOINT_OUT | P4_ST_PS,P2 Turbine,False positive,,,,,,
+ALR-069,2,19/08/2022 11:13,213211,10,1.06,Low,P2_ManualSD | x1001_05_SETPOINT_OUT | P4_ST_PS,P2 Turbine,False positive,,,,,,
+ALR-070,2,19/08/2022 12:50,219026,102,6.98,High,P1_PCV02D | P2_ManualSD | P1_PCV02Z,P1 Boiler,False positive,,,,,,

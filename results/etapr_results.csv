@@ -1,0 +1,7 @@
+model,budget_FA_per_h,eTaP,eTaR,eTaF1,detected,anomalies,point_F1,point_adjust_F1
+Z-score baseline,0.5,0.444,0.247,0.317,17,52,0.43,0.575
+Z-score baseline,1.0,0.334,0.292,0.312,20,52,0.424,0.537
+Isolation Forest,0.5,0.372,0.125,0.187,9,52,0.286,0.406
+Isolation Forest,1.0,0.237,0.146,0.181,10,52,0.285,0.409
+LSTM autoencoder,0.5,0.505,0.298,0.375,20,52,0.443,0.606
+LSTM autoencoder,1.0,0.356,0.306,0.329,20,52,0.444,0.618

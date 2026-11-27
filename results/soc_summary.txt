@@ -1,0 +1,31 @@
+
+=== SOC alert summary (LSTM autoencoder, budget 0.5 false-alarm events/hour) ===
+Raw anomalous seconds: 7136  ->  grouped into 70 alerts (compression x102)
+True-positive alerts: 33   False-positive alerts: 37   Alert precision: 0.47
+Detection delay after attack start (TP alerts): median 55s, max 435s
+Localization (top-3 sensors) on 33 non-internal TP alerts: process area hit 33/33, control-loop hit 22/33
+
+Severity tier vs outcome (peak score / threshold: High>=3, Medium>=1.5, Low<1.5):
+verdict   False positive  True positive
+severity                               
+High                   3             16
+Low                   23              7
+Medium                11             10
+
+First 15 alerts:
+alert_id  test          start_time  duration_s severity          process_area        verdict attack_id                                  top_sensors
+ ALR-001     1 2022-08-12 16:04:55          58   Medium             P1 Boiler False positive                       P1_PCV02D | P1_PIT01 | P1_PP04SP
+ ALR-002     1 2022-08-12 16:25:47          27      Low P1 Boiler (DCS point)  True positive      A101 x1001_05_SETPOINT_OUT | P1_PCV01D | P1_FT01Z
+ ALR-003     1 2022-08-12 16:27:16          29      Low             P1 Boiler  True positive      A101             P1_PP04SP | P1_PCV01D | P1_PP04D
+ ALR-004     1 2022-08-12 16:27:56         109     High             P1 Boiler  True positive      A101             P1_PCV02D | P1_PCV02Z | P1_PIT01
+ ALR-005     1 2022-08-12 17:35:56         131     High             P1 Boiler  True positive      A102             P1_PCV01D | P1_PCV01Z | P1_PIT01
+ ALR-006     1 2022-08-12 18:12:27          18      Low     P4 HIL simulation False positive                        P4_HT_PS | P1_PP04SP | P4_ST_PS
+ ALR-007     1 2022-08-12 18:14:54          29      Low     P4 HIL simulation False positive                        P4_HT_PS | P1_PP04SP | P4_ST_PS
+ ALR-008     1 2022-08-12 18:15:43          22      Low     P4 HIL simulation False positive                        P4_HT_PS | P1_PP04SP | P4_ST_PS
+ ALR-009     1 2022-08-12 18:16:41          29      Low     P4 HIL simulation False positive                        P4_HT_PS | P1_PP04SP | P4_ST_PS
+ ALR-010     1 2022-08-12 18:17:46          23      Low     P4 HIL simulation False positive                        P4_HT_PS | P1_PP04SP | P4_ST_PS
+ ALR-011     1 2022-08-12 18:19:00          32      Low     P4 HIL simulation False positive                        P4_HT_PS | P1_PP04SP | P4_ST_PS
+ ALR-012     1 2022-08-12 18:19:48          29      Low     P4 HIL simulation False positive                        P4_HT_PS | P1_PP04SP | P4_ST_PS
+ ALR-013     1 2022-08-12 18:32:40         156     High             P1 Boiler  True positive      A103            P1_PCV02D | P1_PCV01D | P1_PCV02Z
+ ALR-014     1 2022-08-12 19:21:39          95     High             P1 Boiler  True positive      A104            P1_PCV02D | P1_PCV02Z | P1_PCV01D
+ ALR-015     1 2022-08-12 19:23:55           9      Low             P1 Boiler False positive                       P1_PCV01D | P1_PCV01Z | P1_FT01Z

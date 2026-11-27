@@ -1,0 +1,21 @@
+budget,category,Threshold baseline,Isolation Forest,LSTM autoencoder
+0.5,All attacks,21/52,11/52,24/52
+0.5,Setpoint attacks (SP),12/18,5/18,13/18
+0.5,Control-variable attacks (CV),6/22,4/22,8/22
+0.5,With sensor spoofing (PV),13/17,7/17,14/17
+0.5,Short-term (ST),1/7,1/7,1/7
+0.5,Long-term (LT),2/7,1/7,3/7
+0.5,Internal logic (AE),0/8,0/8,0/8
+0.5,Multi-process combos,5/6,3/6,5/6
+0.5,Test set 1,8/14,1/14,9/14
+0.5,Test set 2,13/38,10/38,15/38
+1.0,All attacks,22/52,14/52,26/52
+1.0,Setpoint attacks (SP),12/18,6/18,14/18
+1.0,Control-variable attacks (CV),7/22,5/22,9/22
+1.0,With sensor spoofing (PV),13/17,10/17,15/17
+1.0,Short-term (ST),1/7,1/7,1/7
+1.0,Long-term (LT),2/7,1/7,4/7
+1.0,Internal logic (AE),0/8,0/8,0/8
+1.0,Multi-process combos,5/6,3/6,5/6
+1.0,Test set 1,9/14,2/14,10/14
+1.0,Test set 2,13/38,12/38,16/38

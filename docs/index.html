@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OT Process Monitoring Results</title>
+<meta name="description" content="Interactive results: process-level anomaly detection as a new data source for an OT SOC, tested on the public HAI 23.05 dataset.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one calm column of findings; each finding is a question with controls and live evidence. Palette: plant-panel slate, process teal, one alarm amber. */
+:root{
+ --bg:#f4f6f7;--panel:#ffffff;--ink:#14212b;--dim:#5b6b78;--line:#d9e0e5;
+ --c1:#0b6e8a;--c2:#7d8b96;--c3:#b9c3cb;--warn:#c25a0a;--good:#1f7a4d;
+ --sev-h:#b4281f;--sev-m:#c25a0a;--sev-l:#7d8b96;--track:#e8edf0;--chip:#eef2f4;--on:#0b6e8a;--onink:#ffffff;
+ --f-head:"Space Grotesk","Segoe UI",system-ui,sans-serif;--f-body:"Inter","Segoe UI",system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0e161c;--panel:#152029;--ink:#e6edf2;--dim:#93a3b0;--line:#26343f;
+ --c1:#3fb4d3;--c2:#7d8b96;--c3:#4a5963;--warn:#f08a3c;--good:#4cc38a;
+ --sev-h:#ef6a5f;--sev-m:#f08a3c;--sev-l:#7d8b96;--track:#1d2b35;--chip:#1b2832;--on:#3fb4d3;--onink:#0e161c;color-scheme:dark}}
+:root[data-theme="dark"]{
+ --bg:#0e161c;--panel:#152029;--ink:#e6edf2;--dim:#93a3b0;--line:#26343f;
+ --c1:#3fb4d3;--c2:#7d8b96;--c3:#4a5963;--warn:#f08a3c;--good:#4cc38a;
+ --sev-h:#ef6a5f;--sev-m:#f08a3c;--sev-l:#7d8b96;--track:#1d2b35;--chip:#1b2832;--on:#3fb4d3;--onink:#0e161c;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--f-body);padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:24px}
+h1,h2{font-family:var(--f-head);text-wrap:balance;margin:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.15;letter-spacing:-.01em}
+h2{font-size:1.25rem;line-height:1.3}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.kicker{font:500 .75rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c1)}
+.lede{max-width:65ch;color:var(--dim);margin:10px 0 0}
+.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0}
+.kpi b{display:block;font:700 1.9rem/1.1 var(--f-head);font-variant-numeric:tabular-nums}
+.kpi span{display:block;color:var(--dim);font-size:.82rem;margin-top:4px}
+.ctl{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.ctl .lbl{font:500 .75rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:6px}
+button{font:500 .82rem var(--f-body);color:var(--ink);background:var(--chip);border:1px solid var(--line);border-radius:99px;padding:5px 13px;cursor:pointer}
+button:hover{border-color:var(--c1)}
+button[aria-pressed="true"]{background:var(--on);color:var(--onink);border-color:var(--on)}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.theme{flex:none}
+section{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:22px clamp(16px,3vw,26px);display:flex;flex-direction:column;gap:14px;min-width:0}
+section p{margin:0;max-width:68ch;color:var(--dim)}
+section p b{color:var(--ink);font-weight:600}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.sub{font:500 .75rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.row{display:grid;grid-template-columns:minmax(120px,190px) 1fr minmax(96px,auto);gap:12px;align-items:center;padding:5px 0}
+.lab{font-size:.88rem}
+.track{position:relative;height:14px;background:var(--track);border-radius:3px;overflow:hidden}
+.fill{height:100%;border-radius:3px;transition:width .45s ease}
+.c1{background:var(--c1)}.c2{background:var(--c2)}.c3{background:var(--c3)}.warn{background:var(--warn)}
+.sev-h{background:var(--sev-h)}.sev-m{background:var(--sev-m)}.sev-l{background:var(--sev-l)}
+.val{font-size:.8rem;text-align:right;white-space:nowrap}
+.dim{color:var(--dim)}
+.trio{display:flex;flex-direction:column;gap:3px}.trio .track{height:8px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--dim)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.marker{position:absolute;top:0;bottom:0;width:2px;background:var(--warn)}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.84rem;min-width:700px}
+th{font:500 .72rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim);text-align:left;padding:9px 12px;background:var(--chip);border-bottom:1px solid var(--line);white-space:nowrap}
+th[data-sort]{cursor:pointer}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.sens{color:var(--dim);font-size:.75rem}
+.pill{font:600 .72rem var(--f-body);padding:2px 9px;border-radius:99px;color:#fff;white-space:nowrap}
+.pill.High{background:var(--sev-h)}.pill.Medium{background:var(--sev-m)}.pill.Low{background:var(--sev-l)}
+.v{font-weight:600}.v.tp{color:var(--good)}.v.fp{color:var(--dim);font-weight:500}
+.note{border-left:3px solid var(--warn);padding:2px 0 2px 14px;color:var(--ink)!important}
+.out{background:var(--chip);border-radius:6px;padding:10px 14px;color:var(--ink);max-width:none!important}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.mini{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.mini b{display:block;font:700 1.5rem/1.1 var(--f-head);font-variant-numeric:tabular-nums}.mini span{font-size:.8rem;color:var(--dim)}
+ul{margin:0;padding-left:1.1rem;color:var(--dim);max-width:68ch}li{margin:3px 0}
+a{color:var(--c1)}
+footer{color:var(--dim);font-size:.82rem;max-width:68ch}
+@media (max-width:560px){.row{grid-template-columns:1fr auto;grid-template-areas:"l v" "t t"}.row .lab{grid-area:l}.row .val{grid-area:v}.row .track,.row .trio{grid-area:t}.top{flex-direction:column}}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="top">
+ <div>
+  <div class="kicker">OT SOC · process-level monitoring · public HAI 23.05 data</div>
+  <h1>Can plant process data become a new data source for an OT SOC?</h1>
+  <p class="lede">Firewall, Windows and PLC logs show who connected and from where. They do not show whether the plant itself behaves differently. Use the controls on this page to see what three detectors found when sensor and controller values were watched instead, and what an analyst would have received.</p>
+ </div>
+ <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+</header>
+
+<div class="kpis" aria-label="Headline numbers">
+ <div class="kpi"><b>52</b><span>documented attacks in two test files</span></div>
+ <div class="kpi"><b>24</b><span>found by the best detector (0.5 false alarms per hour)</span></div>
+ <div class="kpi"><b>70</b><span>alerts from 7,136 alarm seconds</span></div>
+ <div class="kpi"><b>0.47</b><span>alert precision: 33 real, 37 false</span></div>
+ <div class="kpi"><b>55 s</b><span>median delay from attack start to alert</span></div>
+</div>
+
+<div class="ctl" role="group" aria-label="Alert budget">
+ <span class="lbl">Alert budget</span>
+ <div class="seg" id="budget"><button type="button" data-v="0.5" aria-pressed="true">0.5 false alarms / hour</button><button type="button" data-v="1.0" aria-pressed="false">1.0 false alarms / hour</button></div>
+ <span class="dim" style="font-size:.8rem">Applies to the detector, attack-type and window sections. Every detector is tuned to the same alarm workload.</span>
+</div>
+
+<section id="s-det">
+ <h2>How many of the 52 attacks does each detector find?</h2>
+ <div class="bar"><span class="sub">Counting rule</span><div class="seg" id="rule"><button type="button" data-v="ov" aria-pressed="true">Overlap (any alarm during the attack)</button><button type="button" data-v="eta" aria-pressed="false">eTaPR (stricter, event based)</button></div></div>
+ <div id="det"></div>
+ <p class="out" id="det-out" aria-live="polite"></p>
+</section>
+
+<section id="s-cat">
+ <h2>Which kinds of attack are found?</h2>
+ <div class="legend"><span><i class="c2"></i>Z-score baseline</span><span><i class="c3"></i>Isolation Forest</span><span><i class="c1"></i>LSTM autoencoder</span></div>
+ <div id="cat"></div>
+ <p class="note"><b>Internal logic (AE)</b>: these 8 attacks change what the controller does inside while the recorded inputs and outputs stay normal, so no detector can find them from this data.</p>
+</section>
+
+<section id="s-miss">
+ <h2>Which attacks did the LSTM miss at 0.5 false alarms per hour?</h2>
+ <p>28 of 52 attacks. Filter by type, test file or sort by how long the attack lasted.</p>
+ <div class="bar"><span class="sub">Type</span><div class="seg" id="mk"></div></div>
+ <div class="bar"><span class="sub">Test file</span><div class="seg" id="mt"><button type="button" data-v="0" aria-pressed="true">Both</button><button type="button" data-v="1" aria-pressed="false">Test 1</button><button type="button" data-v="2" aria-pressed="false">Test 2</button></div></div>
+ <div class="tablewrap" tabindex="0" role="region" aria-label="Missed attacks"><table><thead><tr><th>Attack</th><th>Test</th><th>Type</th><th>Target tags</th><th data-sort="1" id="durh" title="Click to sort">Duration &#8645;</th></tr></thead><tbody id="mb"></tbody></table></div>
+ <p class="out" id="miss-out" aria-live="polite"></p>
+</section>
+
+<section id="s-alert">
+ <h2>What would the analyst see?</h2>
+ <p>LSTM alarms are grouped into alerts with a severity, the process area and the three most unusual sensors. The first 15 of the 70 alerts are listed. Filter them to see how severity helps with triage.</p>
+ <div class="bar"><span class="sub">Severity</span><div class="seg" id="as"></div><span class="sub">Outcome</span><div class="seg" id="ao"></div></div>
+ <div class="tablewrap" tabindex="0" role="region" aria-label="Alert queue"><table><thead><tr><th>Alert</th><th>Start</th><th>Length</th><th>Severity</th><th>Process area</th><th>Outcome</th><th>Top sensors</th></tr></thead><tbody id="ab"></tbody></table></div>
+ <div class="sub">Share of all 70 alerts that were real attacks, by severity</div>
+ <div id="sev"></div>
+</section>
+
+<section id="s-thr">
+ <h2>Why a threshold learned from normal data is not a SOC setting</h2>
+ <p>Pick a threshold taken from the training data and a test file. The orange line is 1 false alarm per hour, about what an analyst team can handle.</p>
+ <div class="bar"><span class="sub">Training quantile</span><div class="seg" id="tq"><button type="button" data-v="0.99" aria-pressed="true">0.99</button><button type="button" data-v="0.999" aria-pressed="false">0.999</button></div><span class="sub">Test file</span><div class="seg" id="tt"><button type="button" data-v="1" aria-pressed="true">Test 1 (15 h)</button><button type="button" data-v="2" aria-pressed="false">Test 2 (64 h)</button></div></div>
+ <div class="sub">False alarms per hour (scale 0 to 10)</div><div id="thf"></div>
+ <div class="sub">Share of attacks with at least one alarm</div><div id="thr"></div>
+ <p class="out" id="thr-out" aria-live="polite"></p>
+</section>
+
+<section id="s-win">
+ <h2>Does the window length matter? (LSTM autoencoder)</h2>
+ <div class="bar"><span class="sub">Window</span><div class="seg" id="wl"><button type="button" data-v="10" aria-pressed="false">10 s</button><button type="button" data-v="30" aria-pressed="true">30 s</button><button type="button" data-v="60" aria-pressed="false">60 s</button></div></div>
+ <div class="grid3" id="wg"></div>
+ <p>Longer windows help a little. The 30 s window was kept as the headline setting; the differences are small.</p>
+</section>
+
+<section id="s-cv">
+ <h2>Does a model carry over to another plant release?</h2>
+ <p>Models trained on HAI 23.05 and tested on the older HAI 22.04 release (58 shared sensors, 58 attacks). A ROC-AUC of 0.5 is guessing.</p>
+ <div id="cv"></div>
+ <p>The normal baseline has to be rebuilt when the plant or its configuration changes.</p>
+</section>
+
+<section>
+ <h2>What this means for a SOC</h2>
+ <ul>
+  <li>Process data works as a second signal next to logs, not as a replacement for them.</li>
+  <li>Start with a simple, explainable detector and keep it only if a complex model beats it on the SOC's own data.</li>
+  <li>Plan for an alert budget, a severity rule and a review of the detector whenever the process changes.</li>
+ </ul>
+ <p>Limits: one small hardware-in-the-loop testbed, 52 attacks, thresholds set with labels, and no test in a live SOC. The MITRE ATT&amp;CK for ICS mapping is a draft.</p>
+</section>
+
+<footer>
+ <p>Public data only. No employer or client data is used. Dataset: Shin, H.-K., Lee, W., Yun, J.-H., &amp; Kim, H. HAI security datasets (HAI 22.04 and 23.05). Code and result files: <a href="https://github.com/SatyamFiresight/hai-soc-ot-anomaly-detection">github.com/SatyamFiresight/hai-soc-ot-anomaly-detection</a>. Study by Satyam Kumar, Amity University Online (MCA, Cyber Security).</p>
+</footer>
+</main>
+<script>
+const D={"alerts": [{"id": "ALR-001", "test": 1, "time": "16:04:55", "dur": 58, "sev": "Medium", "area": "P1 Boiler", "real": false, "atk": "", "sens": "P1_PCV02D, P1_PIT01, P1_PP04SP"}, {"id": "ALR-002", "test": 1, "time": "16:25:47", "dur": 27, "sev": "Low", "area": "P1 Boiler (DCS point)", "real": true, "atk": "A101", "sens": "x1001_05_SETPOINT_OUT, P1_PCV01D, P1_FT01Z"}, {"id": "ALR-003", "test": 1, "time": "16:27:16", "dur": 29, "sev": "Low", "area": "P1 Boiler", "real": true, "atk": "A101", "sens": "P1_PP04SP, P1_PCV01D, P1_PP04D"}, {"id": "ALR-004", "test": 1, "time": "16:27:56", "dur": 109, "sev": "High", "area": "P1 Boiler", "real": true, "atk": "A101", "sens": "P1_PCV02D, P1_PCV02Z, P1_PIT01"}, {"id": "ALR-005", "test": 1, "time": "17:35:56", "dur": 131, "sev": "High", "area": "P1 Boiler", "real": true, "atk": "A102", "sens": "P1_PCV01D, P1_PCV01Z, P1_PIT01"}, {"id": "ALR-006", "test": 1, "time": "18:12:27", "dur": 18, "sev": "Low", "area": "P4 HIL simulation", "real": false, "atk": "", "sens": "P4_HT_PS, P1_PP04SP, P4_ST_PS"}, {"id": "ALR-007", "test": 1, "time": "18:14:54", "dur": 29, "sev": "Low", "area": "P4 HIL simulation", "real": false, "atk": "", "sens": "P4_HT_PS, P1_PP04SP, P4_ST_PS"}, {"id": "ALR-008", "test": 1, "time": "18:15:43", "dur": 22, "sev": "Low", "area": "P4 HIL simulation", "real": false, "atk": "", "sens": "P4_HT_PS, P1_PP04SP, P4_ST_PS"}, {"id": "ALR-009", "test": 1, "time": "18:16:41", "dur": 29, "sev": "Low", "area": "P4 HIL simulation", "real": false, "atk": "", "sens": "P4_HT_PS, P1_PP04SP, P4_ST_PS"}, {"id": "ALR-010", "test": 1, "time": "18:17:46", "dur": 23, "sev": "Low", "area": "P4 HIL simulation", "real": false, "atk": "", "sens": "P4_HT_PS, P1_PP04SP, P4_ST_PS"}, {"id": "ALR-011", "test": 1, "time": "18:19:00", "dur": 32, "sev": "Low", "area": "P4 HIL simulation", "real": false, "atk": "", "sens": "P4_HT_PS, P1_PP04SP, P4_ST_PS"}, {"id": "ALR-012", "test": 1, "time": "18:19:48", "dur": 29, "sev": "Low", "area": "P4 HIL simulation", "real": false, "atk": "", "sens": "P4_HT_PS, P1_PP04SP, P4_ST_PS"}, {"id": "ALR-013", "test": 1, "time": "18:32:40", "dur": 156, "sev": "High", "area": "P1 Boiler", "real": true, "atk": "A103", "sens": "P1_PCV02D, P1_PCV01D, P1_PCV02Z"}, {"id": "ALR-014", "test": 1, "time": "19:21:39", "dur": 95, "sev": "High", "area": "P1 Boiler", "real": true, "atk": "A104", "sens": "P1_PCV02D, P1_PCV02Z, P1_PCV01D"}, {"id": "ALR-015", "test": 1, "time": "19:23:55", "dur": 9, "sev": "Low", "area": "P1 Boiler", "real": false, "atk": "", "sens": "P1_PCV01D, P1_PCV01Z, P1_FT01Z"}], "thr": [{"model": "Threshold baseline", "q": "0.99", "test": 1, "fa": 0.4, "fasd": 0.0, "rec": 0.571, "f1": 0.496}, {"model": "Threshold baseline", "q": "0.99", "test": 2, "fa": 0.391, "fasd": 0.0, "rec": 0.316, "f1": 0.402}, {"model": "Threshold baseline", "q": "0.999", "test": 1, "fa": 0.067, "fasd": 0.0, "rec": 0.357, "f1": 0.221}, {"model": "Threshold baseline", "q": "0.999", "test": 2, "fa": 0.141, "fasd": 0.0, "rec": 0.237, "f1": 0.364}, {"model": "Isolation Forest", "q": "0.99", "test": 1, "fa": 0.187, "fasd": 0.073, "rec": 0.186, "f1": 0.041}, {"model": "Isolation Forest", "q": "0.99", "test": 2, "fa": 1.609, "fasd": 0.184, "rec": 0.321, "f1": 0.324}, {"model": "Isolation Forest", "q": "0.999", "test": 1, "fa": 0.04, "fasd": 0.037, "rec": 0.014, "f1": 0.001}, {"model": "Isolation Forest", "q": "0.999", "test": 2, "fa": 0.175, "fasd": 0.06, "rec": 0.189, "f1": 0.293}, {"model": "LSTM autoencoder", "q": "0.99", "test": 1, "fa": 9.378, "fasd": 2.062, "rec": 0.929, "f1": 0.397}, {"model": "LSTM autoencoder", "q": "0.99", "test": 2, "fa": 8.234, "fasd": 1.868, "rec": 0.561, "f1": 0.228}, {"model": "LSTM autoencoder", "q": "0.999", "test": 1, "fa": 0.133, "fasd": 0.0, "rec": 0.548, "f1": 0.403}, {"model": "LSTM autoencoder", "q": "0.999", "test": 2, "fa": 0.63, "fasd": 0.753, "rec": 0.386, "f1": 0.383}], "cat": {"0.5": [{"name": "All attacks", "base": 21, "iforest": 11, "lstm": 24, "total": 52}, {"name": "Setpoint attacks (SP)", "base": 12, "iforest": 5, "lstm": 13, "total": 18}, {"name": "Control-variable attacks (CV)", "base": 6, "iforest": 4, "lstm": 8, "total": 22}, {"name": "With sensor spoofing (PV)", "base": 13, "iforest": 7, "lstm": 14, "total": 17}, {"name": "Short-term (ST)", "base": 1, "iforest": 1, "lstm": 1, "total": 7}, {"name": "Long-term (LT)", "base": 2, "iforest": 1, "lstm": 3, "total": 7}, {"name": "Internal logic (AE)", "base": 0, "iforest": 0, "lstm": 0, "total": 8}, {"name": "Multi-process combos", "base": 5, "iforest": 3, "lstm": 5, "total": 6}, {"name": "Test set 1", "base": 8, "iforest": 1, "lstm": 9, "total": 14}, {"name": "Test set 2", "base": 13, "iforest": 10, "lstm": 15, "total": 38}], "1.0": [{"name": "All attacks", "base": 22, "iforest": 14, "lstm": 26, "total": 52}, {"name": "Setpoint attacks (SP)", "base": 12, "iforest": 6, "lstm": 14, "total": 18}, {"name": "Control-variable attacks (CV)", "base": 7, "iforest": 5, "lstm": 9, "total": 22}, {"name": "With sensor spoofing (PV)", "base": 13, "iforest": 10, "lstm": 15, "total": 17}, {"name": "Short-term (ST)", "base": 1, "iforest": 1, "lstm": 1, "total": 7}, {"name": "Long-term (LT)", "base": 2, "iforest": 1, "lstm": 4, "total": 7}, {"name": "Internal logic (AE)", "base": 0, "iforest": 0, "lstm": 0, "total": 8}, {"name": "Multi-process combos", "base": 5, "iforest": 3, "lstm": 5, "total": 6}, {"name": "Test set 1", "base": 9, "iforest": 2, "lstm": 10, "total": 14}, {"name": "Test set 2", "base": 13, "iforest": 12, "lstm": 16, "total": 38}]}, "win": [{"w": 10, "b": "0.5", "auc": 0.7, "ap": 0.344, "f1": 0.353, "eta": 18, "ov": 21}, {"w": 10, "b": "1.0", "auc": 0.7, "ap": 0.344, "f1": 0.331, "eta": 18, "ov": 23}, {"w": 30, "b": "0.5", "auc": 0.739, "ap": 0.397, "f1": 0.375, "eta": 20, "ov": 24}, {"w": 30, "b": "1.0", "auc": 0.739, "ap": 0.397, "f1": 0.329, "eta": 20, "ov": 26}, {"w": 60, "b": "0.5", "auc": 0.75, "ap": 0.428, "f1": 0.389, "eta": 21, "ov": 26}, {"w": 60, "b": "1.0", "auc": 0.75, "ap": 0.428, "f1": 0.364, "eta": 22, "ov": 26}], "cv": [{"model": "Z-score baseline", "th": "train q=0.99", "auc": 0.543, "det": "58/58", "fa": 0.449}, {"model": "Z-score baseline", "th": "train q=0.999", "auc": 0.543, "det": "23/58", "fa": 1.336}, {"model": "Z-score baseline", "th": "budget 0.5/h", "auc": 0.543, "det": "23/58", "fa": 0.468}, {"model": "Z-score baseline", "th": "budget 1.0/h", "auc": 0.543, "det": "23/58", "fa": 0.997}, {"model": "LSTM autoencoder", "th": "train q=0.99", "auc": 0.61, "det": "58/58", "fa": 0.0}, {"model": "LSTM autoencoder", "th": "train q=0.999", "auc": 0.61, "det": "53/58", "fa": 6.249}, {"model": "LSTM autoencoder", "th": "budget 0.5/h", "auc": 0.61, "det": "25/58", "fa": 0.478}, {"model": "LSTM autoencoder", "th": "budget 1.0/h", "auc": 0.61, "det": "25/58", "fa": 0.987}], "missed": [{"id": "A105", "test": 1, "target": "P1-PC-CO1-ST", "dur": 161, "kind": "Short-term"}, {"id": "A108", "test": 1, "target": "P1-FC-SP1", "dur": 96, "kind": "Other"}, {"id": "A110", "test": 1, "target": "P1-FC-CO1", "dur": 55, "kind": "Other"}, {"id": "A111", "test": 1, "target": "P1-FC-CO1PV1", "dur": 131, "kind": "Other"}, {"id": "A112", "test": 1, "target": "P1-FC-CO1-ST", "dur": 78, "kind": "Short-term"}, {"id": "A207", "test": 2, "target": "P1-LC-CO1-LT", "dur": 614, "kind": "Long-term"}, {"id": "A209", "test": 2, "target": "P1-CC-CO1", "dur": 85, "kind": "Other"}, {"id": "A210", "test": 2, "target": "P1-CC-CO1", "dur": 88, "kind": "Other"}, {"id": "A211", "test": 2, "target": "P1-CC-CO1PV1", "dur": 204, "kind": "Other"}, {"id": "A212", "test": 2, "target": "P1-CC-CO1-ST", "dur": 127, "kind": "Short-term"}, {"id": "A213", "test": 2, "target": "P1-CC-SP1-LT", "dur": 539, "kind": "Long-term"}, {"id": "A214", "test": 2, "target": "P1-TC-CO1", "dur": 61, "kind": "Other"}, {"id": "A215", "test": 2, "target": "P1-TC-CO1PV1", "dur": 147, "kind": "Other"}, {"id": "A216", "test": 2, "target": "P1-TC-CO1-ST", "dur": 95, "kind": "Short-term"}, {"id": "A217", "test": 2, "target": "P1-TC-SP1-LT", "dur": 505, "kind": "Long-term"}, {"id": "A218", "test": 2, "target": "P1-PC-CO1-ST", "dur": 214, "kind": "Short-term"}, {"id": "A219", "test": 2, "target": "P1-FC-CO1-ST", "dur": 131, "kind": "Short-term"}, {"id": "A220", "test": 2, "target": "P1-LC-CO-AVALGEN", "dur": 131, "kind": "Internal logic"}, {"id": "A221", "test": 2, "target": "P1-HC-SP-LOWMON", "dur": 82, "kind": "Internal logic"}, {"id": "A222", "test": 2, "target": "P1-PC-CO-AVALGEN", "dur": 211, "kind": "Internal logic"}, {"id": "A223", "test": 2, "target": "P1-CC-CO-FUNCTION", "dur": 79, "kind": "Internal logic"}, {"id": "A229", "test": 2, "target": "P1-TC-SP1 + P1-PC-SP1", "dur": 115, "kind": "Multi-process"}, {"id": "A231", "test": 2, "target": "P1-FC-SP1 + P3-LC-CO1", "dur": 95, "kind": "Multi-process"}, {"id": "A234", "test": 2, "target": "P1-CC-SP1-LT", "dur": 529, "kind": "Long-term"}, {"id": "A235", "test": 2, "target": "P1-TC-PV_FUNCTION1", "dur": 86, "kind": "Internal logic"}, {"id": "A236", "test": 2, "target": "P1-TC-PV_FUNCTION2", "dur": 119, "kind": "Internal logic"}, {"id": "A237", "test": 2, "target": "P1-PC-CO_FUNCTION", "dur": 189, "kind": "Internal logic"}, {"id": "A238", "test": 2, "target": "P1-LC-CO_FUNCTION", "dur": 122, "kind": "Internal logic"}], "auc": {"Threshold baseline|1": [0.742, 0.451], "Threshold baseline|2": [0.643, 0.307], "Isolation Forest|1": [0.777, 0.261], "Isolation Forest|2": [0.65, 0.238], "LSTM autoencoder|1": [0.892, 0.556], "LSTM autoencoder|2": [0.68, 0.339]}, "et": {"Z-score baseline|0.5": {"f1": 0.317, "eta": 17}, "Z-score baseline|1.0": {"f1": 0.312, "eta": 20}, "Isolation Forest|0.5": {"f1": 0.187, "eta": 9}, "Isolation Forest|1.0": {"f1": 0.181, "eta": 10}, "LSTM autoencoder|0.5": {"f1": 0.375, "eta": 20}, "LSTM autoencoder|1.0": {"f1": 0.329, "eta": 20}}};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DET=[{k:"base",n:"Z-score baseline",c:"c2",r:"Threshold baseline",e:"Z-score baseline"},{k:"iforest",n:"Isolation Forest",c:"c3",r:"Isolation Forest",e:"Isolation Forest"},{k:"lstm",n:"LSTM autoencoder",c:"c1",r:"LSTM autoencoder",e:"LSTM autoencoder"}];
+const S={budget:"0.5",rule:"ov",mk:"All",mt:0,dur:0,as:"All",ao:"All",tq:"0.99",tt:1,wl:30};
+const bar=(lab,pct,cls,val)=>`<div class="row"><div class="lab">${lab}</div><div class="track"><div class="fill ${cls}" style="width:${Math.max(0,Math.min(100,pct)).toFixed(1)}%"></div></div><div class="val mono">${val}</div></div>`;
+function seg(id,opts,key,cb){const el=$(id);el.innerHTML=opts.map(o=>`<button type="button" data-v="${esc(o)}" aria-pressed="${String(S[key])===String(o)}">${esc(o)}</button>`).join("");wire(el,key,cb)}
+function wire(el,key,cb){el.onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;S[key]=isNaN(+v)||key=="mk"||key=="as"||key=="ao"?v:+v;if(key==="budget"||key==="rule")S[key]=v;if(key==="tq")S[key]=v;
+  el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));cb()}}
+function det(){
+ const all=D.cat[S.budget].find(c=>c.name==="All attacks");
+ $("#det").innerHTML=DET.map(d=>{
+  const n=S.rule==="ov"?all[d.k]:D.et[d.e+"|"+S.budget].eta;
+  const f=D.et[d.e+"|"+S.budget].f1;
+  return bar(d.n,100*n/52,d.c,`${n}/52 <span class="dim">· eTaF1 ${f.toFixed(3)}</span>`)}).join("");
+ const l=S.rule==="ov"?all.lstm:D.et["LSTM autoencoder|"+S.budget].eta,b=S.rule==="ov"?all.base:D.et["Z-score baseline|"+S.budget].eta;
+ $("#det-out").textContent=`At ${S.budget} false alarms per hour the LSTM autoencoder finds ${l} of 52 attacks and the z-score baseline ${b}. ${l-b>=3?"The gain is modest.":"There is hardly any difference, so a simple rule is a strong competitor."}`}
+function cat(){
+ const rows=D.cat[S.budget].filter(c=>c.name!=="All attacks");
+ $("#cat").innerHTML=rows.map(c=>`<div class="row"><div class="lab">${esc(c.name)}</div><div class="trio">${DET.map(d=>`<div class="track" title="${d.n}: ${c[d.k]} of ${c.total}"><div class="fill ${d.c}" style="width:${100*c[d.k]/c.total}%"></div></div>`).join("")}</div><div class="val mono">${DET.map(d=>c[d.k]).join(" / ")} <span class="dim">of ${c.total}</span></div></div>`).join("")}
+function miss(){
+ const kinds=["All","Internal logic","Short-term","Long-term","Multi-process","Other"];
+ seg("#mk",kinds,"mk",miss);
+ let r=D.missed.filter(m=>(S.mk==="All"||m.kind===S.mk)&&(!S.mt||m.test===S.mt));
+ if(S.dur)r=[...r].sort((a,b)=>S.dur*(b.dur-a.dur));
+ $("#mb").innerHTML=r.map(m=>`<tr><td class="mono">${m.id}</td><td>${m.test}</td><td>${m.kind}</td><td class="mono">${esc(m.target)}</td><td class="mono">${m.dur} s</td></tr>`).join("")||`<tr><td colspan="5" class="dim">No missed attacks match this filter.</td></tr>`;
+ const tot=r.reduce((s,m)=>s+m.dur,0);
+ $("#miss-out").textContent=`${r.length} attacks shown${r.length?`, average documented duration ${Math.round(tot/r.length)} s`:""}.`}
+function alerts(){
+ const A=D.alerts.filter(a=>(S.as==="All"||a.sev===S.as)&&(S.ao==="All"||(S.ao==="Real attack")===a.real));
+ $("#ab").innerHTML=A.map(a=>`<tr><td class="mono">${a.id}</td><td class="mono">${a.time}</td><td class="mono">${a.dur} s</td><td><span class="pill ${a.sev}">${a.sev}</span></td><td>${esc(a.area)}</td><td><span class="v ${a.real?"tp":"fp"}">${a.real?"Real attack":"False alarm"}</span>${a.atk?` <span class="mono">${a.atk}</span>`:""}</td><td class="mono sens">${esc(a.sens)}</td></tr>`).join("")||`<tr><td colspan="7" class="dim">No alerts match this filter.</td></tr>`}
+function sev(){$("#sev").innerHTML=[["High","sev-h",16,3],["Medium","sev-m",10,11],["Low","sev-l",7,23]].map(([n,c,tp,fp])=>bar(n,100*tp/(tp+fp),c,`${Math.round(100*tp/(tp+fp))}% real <span class="dim">(${tp} of ${tp+fp})</span>`)).join("")}
+function thr(){
+ const R=D.thr.filter(t=>t.q===S.tq&&t.test===S.tt);
+ $("#thf").innerHTML=R.map(t=>{const d=DET.find(x=>x.r===t.model);return `<div class="row"><div class="lab">${d.n}</div><div class="track"><div class="fill ${d.c}" style="width:${Math.min(100,t.fa*10)}%"></div><div class="marker" style="left:10%" title="1 per hour"></div></div><div class="val mono">${t.fa.toFixed(2)}${t.fasd?` <span class="dim">± ${t.fasd.toFixed(2)}</span>`:""}</div></div>`}).join("");
+ $("#thr").innerHTML=R.map(t=>{const d=DET.find(x=>x.r===t.model);return bar(d.n,100*t.rec,d.c,`${Math.round(100*t.rec)}%`)}).join("");
+ const l=R.find(t=>t.model==="LSTM autoencoder");
+ $("#thr-out").textContent=`With the q=${S.tq} threshold on test ${S.tt}, the LSTM raised ${l.fa.toFixed(2)} false alarms per hour${l.fa>1?", more than an analyst team can handle":", which is manageable"}, and caught ${Math.round(100*l.rec)}% of attacks. ${l.fa>1?"Thresholds from training data do not carry over to later days.":"A quiet threshold like this misses many attacks."}`}
+function win(){
+ const w=D.win.find(x=>x.w===S.wl&&x.b===S.budget);
+ $("#wg").innerHTML=`<div class="mini"><b>${w.f1.toFixed(3)}</b><span>eTaF1 at ${S.budget} false alarms/h</span></div><div class="mini"><b>${w.ov}/52</b><span>attacks found (overlap)</span></div><div class="mini"><b>${w.auc.toFixed(3)}</b><span>ROC-AUC</span></div><div class="mini"><b>${w.ap.toFixed(3)}</b><span>average precision</span></div>`}
+function cvr(){
+ const rows=[["Z-score baseline","Z-score baseline","c2"],["LSTM autoencoder","LSTM autoencoder","c1"]];
+ $("#cv").innerHTML=rows.map(([m,l,c])=>{const a=D.cv.find(x=>x.model===m);return bar(l+" on HAI 22.04",(a.auc-0.5)*200,c,`ROC-AUC ${a.auc.toFixed(2)}`)}).join("")+`<div class="sub">Bar length shows distance above guessing (0.5) to perfect (1.0)</div>`}
+function init(){
+ wire($("#budget"),"budget",()=>{det();cat();win()});
+ wire($("#rule"),"rule",det);
+ wire($("#mt"),"mt",miss);
+ $("#durh").onclick=()=>{S.dur=S.dur===-1?1:-1;miss()};
+ seg("#as",["All","High","Medium","Low"],"as",alerts);seg("#ao",["All","Real attack","False alarm"],"ao",alerts);
+ wire($("#tq"),"tq",thr);wire($("#tt"),"tt",thr);wire($("#wl"),"wl",win);
+ det();cat();miss();alerts();sev();thr();win();cvr();
+ const root=document.documentElement,tb=$("#theme");
+ try{const t=localStorage.getItem("theme");if(t)root.dataset.theme=t}catch(e){}
+ tb.onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;const n=dark?"light":"dark";root.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}};
+}
+init();
+</script>
+</body>
+</html>

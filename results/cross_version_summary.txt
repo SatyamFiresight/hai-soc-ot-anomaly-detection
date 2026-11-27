@@ -1,0 +1,9 @@
+           model     threshold  ROC_AUC    AP detected  FA_per_hour  eTaP  eTaR  eTaF1
+Z-score baseline  train q=0.99    0.543 0.182    58/58        0.449   NaN   NaN    NaN
+Z-score baseline train q=0.999    0.543 0.182    23/58        1.336   NaN   NaN    NaN
+Z-score baseline  budget 0.5/h    0.543 0.182    23/58        0.468 0.405 0.267  0.322
+Z-score baseline  budget 1.0/h    0.543 0.182    23/58        0.997 0.308 0.273  0.289
+LSTM autoencoder  train q=0.99    0.610 0.168    58/58        0.000   NaN   NaN    NaN
+LSTM autoencoder train q=0.999    0.610 0.168    53/58        6.249   NaN   NaN    NaN
+LSTM autoencoder  budget 0.5/h    0.610 0.168    25/58        0.478 0.337 0.276  0.303
+LSTM autoencoder  budget 1.0/h    0.610 0.168    25/58        0.987 0.219 0.279  0.246

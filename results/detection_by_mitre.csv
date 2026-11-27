@@ -1,0 +1,6 @@
+technique,attacks,Threshold baseline,Isolation Forest,LSTM autoencoder
+T0836 Modify Parameter,29,15/29,7/29,16/29
+T0831 Manipulation of Control,26,9/26,6/26,11/26
+T0832 Manipulation of View,22,15/22,7/22,16/22
+T1692.002 Unauthorized Message: Reporting Message,17,13/17,7/17,14/17
+T0838 Modify Alarm Settings,1,0/1,0/1,0/1

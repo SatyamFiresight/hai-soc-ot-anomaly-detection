@@ -1,0 +1,60 @@
+=== HAI 23.05 exploration ===
+
+[hai-test1.csv] sep=',' shape=(54000, 87)
+  first cols: ['timestamp', 'P1_FCV01D', 'P1_FCV01Z', 'P1_FCV02D', 'P1_FCV02Z', 'P1_FCV03D'] ... last cols: ['x1002_08_SETPOINT_OUT', 'x1003_10_SETPOINT_OUT', 'x1003_18_SETPOINT_OUT', 'x1003_24_SUM_OUT']
+  NaN cells: 0
+  time: 2022-08-12 16:00:01 -> 2022-08-13 07:00:00 | median step 1.0s | hours 15.0
+
+[hai-test2.csv] sep=',' shape=(230400, 87)
+  first cols: ['timestamp', 'P1_FCV01D', 'P1_FCV01Z', 'P1_FCV02D', 'P1_FCV02Z', 'P1_FCV03D'] ... last cols: ['x1002_08_SETPOINT_OUT', 'x1003_10_SETPOINT_OUT', 'x1003_18_SETPOINT_OUT', 'x1003_24_SUM_OUT']
+  NaN cells: 0
+  time: 2022-08-17 00:00:01 -> 2022-08-19 16:00:00 | median step 1.0s | hours 64.0
+
+[hai-train1.csv] sep=',' shape=(280800, 87)
+  first cols: ['timestamp', 'P1_FCV01D', 'P1_FCV01Z', 'P1_FCV02D', 'P1_FCV02Z', 'P1_FCV03D'] ... last cols: ['x1002_08_SETPOINT_OUT', 'x1003_10_SETPOINT_OUT', 'x1003_18_SETPOINT_OUT', 'x1003_24_SUM_OUT']
+  NaN cells: 0
+  time: 2022-08-04 18:00:01 -> 2022-08-08 00:00:00 | median step 1.0s | hours 78.0
+
+[hai-train2.csv] sep=',' shape=(291600, 87)
+  first cols: ['timestamp', 'P1_FCV01D', 'P1_FCV01Z', 'P1_FCV02D', 'P1_FCV02Z', 'P1_FCV03D'] ... last cols: ['x1002_08_SETPOINT_OUT', 'x1003_10_SETPOINT_OUT', 'x1003_18_SETPOINT_OUT', 'x1003_24_SUM_OUT']
+  NaN cells: 0
+  time: 2022-08-13 07:00:01 -> 2022-08-16 16:00:00 | median step 1.0s | hours 81.0
+
+[hai-train3.csv] sep=',' shape=(126000, 87)
+  first cols: ['timestamp', 'P1_FCV01D', 'P1_FCV01Z', 'P1_FCV02D', 'P1_FCV02Z', 'P1_FCV03D'] ... last cols: ['x1002_08_SETPOINT_OUT', 'x1003_10_SETPOINT_OUT', 'x1003_18_SETPOINT_OUT', 'x1003_24_SUM_OUT']
+  NaN cells: 0
+  time: 2022-08-19 16:00:01 -> 2022-08-21 03:00:00 | median step 1.0s | hours 35.0
+
+[hai-train4.csv] sep=',' shape=(198000, 87)
+  first cols: ['timestamp', 'P1_FCV01D', 'P1_FCV01Z', 'P1_FCV02D', 'P1_FCV02Z', 'P1_FCV03D'] ... last cols: ['x1002_08_SETPOINT_OUT', 'x1003_10_SETPOINT_OUT', 'x1003_18_SETPOINT_OUT', 'x1003_24_SUM_OUT']
+  NaN cells: 0
+  time: 2022-08-22 17:00:01 -> 2022-08-25 00:00:00 | median step 1.0s | hours 55.0
+
+[label-test1.csv] sep=',' shape=(54000, 2)
+  first cols: ['timestamp', 'label'] ... last cols: ['timestamp', 'label']
+  NaN cells: 0
+  head:
+             timestamp  label
+0  2022-08-12 16:00:01      0
+1  2022-08-12 16:00:02      0
+2  2022-08-12 16:00:03      0
+
+[label-test2.csv] sep=',' shape=(230400, 2)
+  first cols: ['timestamp', 'label'] ... last cols: ['timestamp', 'label']
+  NaN cells: 0
+  head:
+         timestamp  label
+0  2022-08-17 0:00      0
+1  2022-08-17 0:00      0
+2  2022-08-17 0:00      0
+
+TRAIN total rows 896400, numeric sensors 86, constant sensors 20
+  constant sensors: ['P1_PIT01_HH', 'P1_PP01AD', 'P1_PP01AR', 'P1_PP01BD', 'P1_PP01BR', 'P1_PP02D', 'P1_PP02R', 'P1_SOL01D', 'P1_SOL03D', 'P1_STSP', 'P2_Emerg', 'P2_OnOff', 'P2_RTR', 'P2_TripEx', 'P2_VTR01', 'P2_VTR02', 'P2_VTR03', 'P2_VTR04', 'P3_LH01', 'P3_LL01']
+
+TEST1: rows 54000, label rows 54000, label col 'label', length match=True
+  attack rows 2981 (5.52%)
+  attack windows 14 | length sec min/median/max = 56/159/628
+
+TEST2: rows 230400, label rows 230400, label col 'label', length match=True
+  attack rows 8403 (3.65%)
+  attack windows 38 | length sec min/median/max = 61/132/2052

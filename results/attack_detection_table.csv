@@ -1,0 +1,53 @@
+attack,test,start,end,label_sec,doc_sec,targets,processes,internal,setpoint,control_var,sensor_spoof,short_term,long_term,multi_process,mitre,Threshold baseline|0.5,Threshold baseline|1.0,Isolation Forest|0.5,Isolation Forest|1.0,LSTM autoencoder|0.5,LSTM autoencoder|1.0
+A101,1,1503,1741,238,237,P1-PC-SP1,P1,False,True,False,False,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View,True,True,False,False,True,True
+A102,1,5700,5899,199,198,P1-PC-SP1PV1,P1,False,True,False,True,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,True,True,False,False,True,True
+A103,1,9136,9293,157,156,P1-PC-CO1,P1,False,False,True,False,False,False,False,T0831 Manipulation of Control,True,True,False,False,True,True
+A104,1,12063,12228,165,164,P1-PC-CO1PV1,P1,False,False,True,True,False,False,False,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,True,True,False,False,True,True
+A105,1,16980,17142,162,161,P1-PC-CO1-ST,P1,False,False,True,False,True,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A106,1,20160,20358,198,197,P1-PC-SP1PV1PV2,P1,False,True,False,True,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,True,True,False,False,True,True
+A107,1,24420,25025,605,604,P1-PC-SP1-LT,P1,False,True,False,False,False,True,False,T0836 Modify Parameter; T0832 Manipulation of View,True,True,False,False,True,True
+A108,1,27314,27411,97,96,P1-FC-SP1,P1,False,True,False,False,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View,False,False,False,False,False,False
+A109,1,30303,30434,131,130,P1-FC-SP1PV1,P1,False,True,False,True,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,True,True,False,True,True,True
+A110,1,34448,34504,56,55,P1-FC-CO1,P1,False,False,True,False,False,False,False,T0831 Manipulation of Control,False,True,False,False,False,False
+A111,1,37263,37395,132,131,P1-FC-CO1PV1,P1,False,False,True,True,False,False,False,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,False,False,False,False,False,True
+A112,1,41162,41241,79,78,P1-FC-CO1-ST,P1,False,False,True,False,True,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A113,1,45781,45915,134,133,P1-FC-SP1PV1PV2,P1,False,True,False,True,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,True,True,True,True,True,True
+A114,1,49207,49835,628,627,P1-FC-SP1-LT,P1,False,True,False,False,False,True,False,T0836 Modify Parameter; T0832 Manipulation of View,False,False,False,False,True,True
+A201,2,5225,5358,133,132,P1-LC-SP1,P1,False,True,False,False,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View,True,True,True,True,True,True
+A202,2,13021,13153,132,131,P1-LC-SP1PV1,P1,False,True,False,True,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,True,True,True,True,True,True
+A203,2,15662,15731,69,68,P1-LC-CO1,P1,False,False,True,False,False,False,False,T0831 Manipulation of Control,False,False,False,False,True,True
+A204,2,20761,20884,123,122,P1-LC-CO1PV1,P1,False,False,True,True,False,False,False,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,True,True,True,True,True,True
+A205,2,22864,22950,86,85,P1-LC-CO1-ST,P1,False,False,True,False,True,False,False,T0831 Manipulation of Control,True,True,True,True,True,True
+A206,2,30960,31157,197,196,P1-PC-SP1PV1PV2,P1,False,True,False,True,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,True,True,True,True,True,True
+A207,2,34923,35538,615,614,P1-LC-CO1-LT,P1,False,False,True,False,False,True,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A208,2,38161,38295,134,133,P1-LC-CO1PV1PV2,P1,False,False,True,True,False,False,False,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,False,False,False,False,True,True
+A209,2,41704,41790,86,85,P1-CC-CO1,P1,False,False,True,False,False,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A210,2,44704,44793,89,88,P1-CC-CO1,P1,False,False,True,False,False,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A211,2,49624,49829,205,204,P1-CC-CO1PV1,P1,False,False,True,True,False,False,False,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,False,False,False,False,False,False
+A212,2,51903,52031,128,127,P1-CC-CO1-ST,P1,False,False,True,False,True,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A213,2,54780,55320,540,539,P1-CC-SP1-LT,P1,False,True,False,False,False,True,False,T0836 Modify Parameter; T0832 Manipulation of View,False,False,False,False,False,False
+A214,2,63243,63305,62,61,P1-TC-CO1,P1,False,False,True,False,False,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A215,2,65763,65911,148,147,P1-TC-CO1PV1,P1,False,False,True,True,False,False,False,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,False,False,False,True,False,False
+A216,2,70802,70898,96,95,P1-TC-CO1-ST,P1,False,False,True,False,True,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A217,2,72722,73228,506,505,P1-TC-SP1-LT,P1,False,True,False,False,False,True,False,T0836 Modify Parameter; T0832 Manipulation of View,False,False,False,False,False,False
+A218,2,81660,81875,215,214,P1-PC-CO1-ST,P1,False,False,True,False,True,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A219,2,85083,85215,132,131,P1-FC-CO1-ST,P1,False,False,True,False,True,False,False,T0831 Manipulation of Control,False,False,False,False,False,False
+A220,2,136082,136214,132,131,P1-LC-CO-AVALGEN,P1,True,False,False,False,False,False,False,T0836 Modify Parameter,False,False,False,False,False,False
+A221,2,140331,140414,83,82,P1-HC-SP-LOWMON,P1,True,False,False,False,False,False,False,T0838 Modify Alarm Settings,False,False,False,False,False,False
+A222,2,145219,145431,212,211,P1-PC-CO-AVALGEN,P1,True,False,False,False,False,False,False,T0836 Modify Parameter,False,False,False,False,False,False
+A223,2,149889,149969,80,79,P1-CC-CO-FUNCTION,P1,True,False,False,False,False,False,False,T0836 Modify Parameter,False,False,False,False,False,False
+A224,2,153905,154013,108,107,P1-LC-SP1 + P2-SC-SP1,P1+P2,False,True,False,False,False,False,True,T0836 Modify Parameter; T0832 Manipulation of View,True,True,False,False,True,True
+A225,2,156060,156121,61,60,P1-LC-CO1 + P2-TC-SP1,P1+P2,False,True,True,False,False,False,True,T0836 Modify Parameter; T0832 Manipulation of View; T0831 Manipulation of Control,True,True,True,True,True,True
+A226,2,160328,160447,119,118,P1-PC-CO1 + P1-FC-CO1,P1,False,False,True,False,False,False,False,T0831 Manipulation of Control,True,True,True,True,True,True
+A227,2,164461,164594,133,132,P1-FC-SP1PV1 + P1-LC-SP1,P1,False,True,False,True,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,True,True,True,True,True,True
+A228,2,170100,170256,156,155,P1-PC-CO1PV1 + P2-SC-CO1PV1,P1+P2,False,False,True,True,False,False,True,T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,True,True,True,True,True,True
+A229,2,177783,177899,116,115,P1-TC-SP1 + P1-PC-SP1,P1,False,True,False,False,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View,False,False,False,False,False,False
+A230,2,182580,182735,155,154,P1-TC-CO1 + P1-PC-SP1PV1,P1,False,True,True,True,False,False,False,T0836 Modify Parameter; T0832 Manipulation of View; T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,True,True,False,True,True,True
+A231,2,189240,189336,96,95,P1-FC-SP1 + P3-LC-CO1,P1+P3,False,True,True,False,False,False,True,T0836 Modify Parameter; T0832 Manipulation of View; T0831 Manipulation of Control,False,False,False,False,False,False
+A232,2,191641,191795,154,153,P1-TC-SP1 + P2-SC-SP1PV1,P1+P2,False,True,False,True,False,False,True,T0836 Modify Parameter; T0832 Manipulation of View; T1692.002 Unauthorized Message: Reporting Message,True,True,False,False,True,True
+A233,2,197160,199212,2052,2051,P1-LC-CO1PV1-LT + P2-TC-SP2-LT,P1+P2,False,True,True,True,False,True,True,T0836 Modify Parameter; T0832 Manipulation of View; T0831 Manipulation of Control; T1692.002 Unauthorized Message: Reporting Message,True,True,True,True,True,True
+A234,2,203040,203570,530,529,P1-CC-SP1-LT,P1,False,True,False,False,False,True,False,T0836 Modify Parameter; T0832 Manipulation of View,False,False,False,False,False,True
+A235,2,206852,206939,87,86,P1-TC-PV_FUNCTION1,P1,True,False,False,False,False,False,False,T0836 Modify Parameter,False,False,False,False,False,False
+A236,2,210839,210959,120,119,P1-TC-PV_FUNCTION2,P1,True,False,False,False,False,False,False,T0836 Modify Parameter,False,False,False,False,False,False
+A237,2,224279,224469,190,189,P1-PC-CO_FUNCTION,P1,True,False,False,False,False,False,False,T0836 Modify Parameter,False,False,False,False,False,False
+A238,2,226259,226382,123,122,P1-LC-CO_FUNCTION,P1,True,False,False,False,False,False,False,T0836 Modify Parameter,False,False,False,False,False,False
